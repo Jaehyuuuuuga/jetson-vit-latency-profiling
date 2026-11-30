@@ -1,0 +1,54 @@
+scripts/eval_map.py:53: DeprecationWarning: Use get_tensor_name instead.
+  self.names = [self.engine.get_binding_name(i) for i in range(n)]
+scripts/eval_map.py:54: DeprecationWarning: Use get_tensor_mode instead.
+  self.is_input = [self.engine.binding_is_input(i) for i in range(n)]
+scripts/eval_map.py:59: DeprecationWarning: Use set_input_shape instead.
+  self.context.set_binding_shape(i, input_shapes[self.names[i]])
+scripts/eval_map.py:63: DeprecationWarning: Use get_tensor_shape instead.
+  shape = tuple(self.context.get_binding_shape(i))
+scripts/eval_map.py:64: DeprecationWarning: Use get_tensor_dtype instead.
+  t_dtype = TRT_TO_TORCH[self.engine.get_binding_dtype(i)]
+엔진 바인딩:
+  입력 images: (1, 3, 640, 640) torch.float32
+  입력 orig_target_sizes: (1, 2) torch.int32
+  출력 scores: (1, 300) torch.float32
+  출력 labels: (1, 300) torch.int32
+  출력 boxes: (1, 300, 4) torch.float32
+  500/5000장, 경과 27초
+  1000/5000장, 경과 52초
+  1500/5000장, 경과 77초
+  2000/5000장, 경과 102초
+  2500/5000장, 경과 128초
+  3000/5000장, 경과 154초
+  3500/5000장, 경과 178초
+  4000/5000장, 경과 204초
+  4500/5000장, 경과 228초
+  5000/5000장, 경과 253초
+검출 1500000개 저장: results/orin/vit_distilled/detections.json
+추론 호출 시간 중앙값: 26.65 ms (참고용)
+loading annotations into memory...
+Done (t=0.45s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=10.70s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=104.43s).
+Accumulating evaluation results...
+DONE (t=27.99s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.523
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.702
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.564
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.328
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.572
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.702
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.389
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.650
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.710
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.526
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.762
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.879
+mAP(0.50:0.95) = 52.27, AP50 = 70.19
