@@ -1,3 +1,4 @@
 *.engine
 models/
-__pycache__/detections.json
+__pycache__/
+detections.json
