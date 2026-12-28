@@ -1,0 +1,4 @@
+[12/28/2026-14:42:18] [I] Throughput: 39.913 qps
+[12/28/2026-14:42:18] [I] GPU Compute Time: min = 24.6382 ms, max = 25.5146 ms, mean = 25.0534 ms, median = 25.0381 ms, percentile(90%) = 25.1992 ms, percentile(95%) = 25.2178 ms, percentile(99%) = 25.4648 ms
+[12/28/2026-14:42:18] [I] Total GPU Compute Time: 7.51602 s
+[12/28/2026-14:42:18] [W] * Throughput may be bound by Enqueue Time rather than GPU Compute and the GPU may be under-utilized.
