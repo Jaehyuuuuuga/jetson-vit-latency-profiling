@@ -20,6 +20,11 @@
   r6   [교체] 기본 연산 9개로 풀려 있는 LayerNorm을 InstanceNormalization 하나로 바꾼다.
               토큰을 채널로 보면 두 연산의 계산이 같다.
 
+수치 안정성 규칙 (속도가 아니라 NaN을 막기 위한 것. r4 뒤에 적용한다)
+  r7   [분해] 디코더 품질 점수(LQE) 쪽 Softmax 앞에서 입력의 최댓값을 뺀다.
+              Softmax는 입력 전체에서 같은 값을 빼도 결과가 같다. 입력이 88.7을 넘으면
+              exp가 무한대가 되어 NaN이 나오던 것을 막는다.
+
 사용법
   python3 scripts/graph_opt.py models/ecdet_s_pcld.onnx    models/ecdet_s_pcld_r0.onnx --rules r0
   python3 scripts/graph_opt.py models/ecdet_s_pcld_r0.onnx models/ecdet_s_pcld_r1.onnx --rules r1
@@ -298,7 +303,30 @@ def rule_r6(gs, graph, nodes, p, arg=None):
         mul.inputs[_var_input(mul)] = y3
 
 
-RULES = {"r0": rule_r0, "r1": rule_r1, "r2": rule_r2, "r3": rule_r3, "r4": rule_r4, "r5": rule_r5, "r6": rule_r6}
+# ---------------------------------------------------------------- r7 (수치 안정성)
+def rule_r7(model, size, arg=None):
+    import onnx_graphsurgeon as gs
+    graph = gs.import_onnx(model)
+    targets = [n for n in graph.nodes if n.op == "Softmax" and "lqe_layers" in n.name]
+    if not targets:
+        raise RuntimeError("lqe_layers의 Softmax를 찾지 못했다")
+    for sm in targets:
+        x = sm.inputs[0]
+        axis = sm.attrs.get("axis", -1)
+        base = sm.name.rsplit("/", 1)[0] + "/stable/"
+        mx = gs.Variable(base + "max", dtype=np.float32)
+        shifted = gs.Variable(base + "shifted", dtype=np.float32)
+        graph.nodes += [
+            gs.Node("ReduceMax", base + "ReduceMax", attrs={"axes": [axis], "keepdims": 1}, inputs=[x], outputs=[mx]),
+            gs.Node("Sub", base + "Sub", inputs=[x, mx], outputs=[shifted]),
+        ]
+        sm.inputs[0] = shifted
+        print("  {} 앞에 최댓값 빼기를 넣음 (axis={})".format(sm.name, axis))
+    graph.cleanup().toposort()
+    return onnx.shape_inference.infer_shapes(gs.export_onnx(graph))
+
+
+RULES = {"r7": rule_r7, "r0": rule_r0, "r1": rule_r1, "r2": rule_r2, "r3": rule_r3, "r4": rule_r4, "r5": rule_r5, "r6": rule_r6}
 
 
 def main():
