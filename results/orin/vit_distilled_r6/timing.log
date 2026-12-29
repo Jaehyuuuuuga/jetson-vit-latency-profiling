@@ -1,0 +1,147 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v8502] # /usr/src/tensorrt/bin/trtexec --loadEngine=results/orin/vit_distilled_r6/model.engine --warmUp=5000 --iterations=300 --duration=0 --noDataTransfers
+[12/28/2026-17:28:43] [I] === Model Options ===
+[12/28/2026-17:28:43] [I] Format: *
+[12/28/2026-17:28:43] [I] Model: 
+[12/28/2026-17:28:43] [I] Output:
+[12/28/2026-17:28:43] [I] === Build Options ===
+[12/28/2026-17:28:43] [I] Max batch: 1
+[12/28/2026-17:28:43] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default
+[12/28/2026-17:28:43] [I] minTiming: 1
+[12/28/2026-17:28:43] [I] avgTiming: 8
+[12/28/2026-17:28:43] [I] Precision: FP32
+[12/28/2026-17:28:43] [I] LayerPrecisions: 
+[12/28/2026-17:28:43] [I] Calibration: 
+[12/28/2026-17:28:43] [I] Refit: Disabled
+[12/28/2026-17:28:43] [I] Sparsity: Disabled
+[12/28/2026-17:28:43] [I] Safe mode: Disabled
+[12/28/2026-17:28:43] [I] DirectIO mode: Disabled
+[12/28/2026-17:28:43] [I] Restricted mode: Disabled
+[12/28/2026-17:28:43] [I] Build only: Disabled
+[12/28/2026-17:28:43] [I] Save engine: 
+[12/28/2026-17:28:43] [I] Load engine: results/orin/vit_distilled_r6/model.engine
+[12/28/2026-17:28:43] [I] Profiling verbosity: 0
+[12/28/2026-17:28:43] [I] Tactic sources: Using default tactic sources
+[12/28/2026-17:28:43] [I] timingCacheMode: local
+[12/28/2026-17:28:43] [I] timingCacheFile: 
+[12/28/2026-17:28:43] [I] Heuristic: Disabled
+[12/28/2026-17:28:43] [I] Preview Features: Use default preview flags.
+[12/28/2026-17:28:43] [I] Input(s)s format: fp32:CHW
+[12/28/2026-17:28:43] [I] Output(s)s format: fp32:CHW
+[12/28/2026-17:28:43] [I] Input build shapes: model
+[12/28/2026-17:28:43] [I] Input calibration shapes: model
+[12/28/2026-17:28:43] [I] === System Options ===
+[12/28/2026-17:28:43] [I] Device: 0
+[12/28/2026-17:28:43] [I] DLACore: 
+[12/28/2026-17:28:43] [I] Plugins:
+[12/28/2026-17:28:43] [I] === Inference Options ===
+[12/28/2026-17:28:43] [I] Batch: 1
+[12/28/2026-17:28:43] [I] Input inference shapes: model
+[12/28/2026-17:28:43] [I] Iterations: 300
+[12/28/2026-17:28:43] [I] Duration: 0s (+ 5000ms warm up)
+[12/28/2026-17:28:43] [I] Sleep time: 0ms
+[12/28/2026-17:28:43] [I] Idle time: 0ms
+[12/28/2026-17:28:43] [I] Streams: 1
+[12/28/2026-17:28:43] [I] ExposeDMA: Disabled
+[12/28/2026-17:28:43] [I] Data transfers: Disabled
+[12/28/2026-17:28:43] [I] Spin-wait: Disabled
+[12/28/2026-17:28:43] [I] Multithreading: Disabled
+[12/28/2026-17:28:43] [I] CUDA Graph: Disabled
+[12/28/2026-17:28:43] [I] Separate profiling: Disabled
+[12/28/2026-17:28:43] [I] Time Deserialize: Disabled
+[12/28/2026-17:28:43] [I] Time Refit: Disabled
+[12/28/2026-17:28:43] [I] NVTX verbosity: 0
+[12/28/2026-17:28:43] [I] Persistent Cache Ratio: 0
+[12/28/2026-17:28:43] [I] Inputs:
+[12/28/2026-17:28:43] [I] === Reporting Options ===
+[12/28/2026-17:28:43] [I] Verbose: Disabled
+[12/28/2026-17:28:43] [I] Averages: 10 inferences
+[12/28/2026-17:28:43] [I] Percentiles: 90,95,99
+[12/28/2026-17:28:43] [I] Dump refittable layers:Disabled
+[12/28/2026-17:28:43] [I] Dump output: Disabled
+[12/28/2026-17:28:43] [I] Profile: Disabled
+[12/28/2026-17:28:43] [I] Export timing to JSON file: 
+[12/28/2026-17:28:43] [I] Export output to JSON file: 
+[12/28/2026-17:28:43] [I] Export profile to JSON file: 
+[12/28/2026-17:28:43] [I] 
+[12/28/2026-17:28:43] [I] === Device Information ===
+[12/28/2026-17:28:43] [I] Selected Device: Orin
+[12/28/2026-17:28:43] [I] Compute Capability: 8.7
+[12/28/2026-17:28:43] [I] SMs: 16
+[12/28/2026-17:28:43] [I] Compute Clock Rate: 1.3 GHz
+[12/28/2026-17:28:43] [I] Device Global Memory: 62802 MiB
+[12/28/2026-17:28:43] [I] Shared Memory per SM: 164 KiB
+[12/28/2026-17:28:43] [I] Memory Bus Width: 256 bits (ECC disabled)
+[12/28/2026-17:28:43] [I] Memory Clock Rate: 1.3 GHz
+[12/28/2026-17:28:43] [I] 
+[12/28/2026-17:28:43] [I] TensorRT version: 8.5.2
+[12/28/2026-17:28:43] [I] Engine loaded in 0.0433727 sec.
+[12/28/2026-17:28:43] [I] [TRT] Loaded engine size: 68 MiB
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +7, now: CPU 1038, GPU 21127 (MiB)
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +0, GPU +10, now: CPU 1038, GPU 21137 (MiB)
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in engine deserialization: CPU +0, GPU +63, now: CPU 0, GPU 63 (MiB)
+[12/28/2026-17:28:45] [I] Engine deserialized in 1.59028 sec.
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] Init cuBLAS/cuBLASLt: CPU +0, GPU +3, now: CPU 1038, GPU 21130 (MiB)
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] Init cuDNN: CPU +0, GPU +8, now: CPU 1038, GPU 21138 (MiB)
+[12/28/2026-17:28:45] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +44, now: CPU 0, GPU 107 (MiB)
+[12/28/2026-17:28:45] [I] Setting persistentCacheLimit to 0 bytes.
+[12/28/2026-17:28:45] [I] Using random values for input images
+[12/28/2026-17:28:45] [I] Created input binding for images with dimensions 1x3x640x640
+[12/28/2026-17:28:45] [I] Using random values for input orig_target_sizes
+[12/28/2026-17:28:45] [I] Created input binding for orig_target_sizes with dimensions 1x2
+[12/28/2026-17:28:45] [I] Using random values for output scores
+[12/28/2026-17:28:45] [I] Created output binding for scores with dimensions 1x300
+[12/28/2026-17:28:45] [I] Using random values for output labels
+[12/28/2026-17:28:45] [I] Created output binding for labels with dimensions 1x300
+[12/28/2026-17:28:45] [I] Using random values for output boxes
+[12/28/2026-17:28:45] [I] Created output binding for boxes with dimensions 1x300x4
+[12/28/2026-17:28:45] [I] Starting inference
+[12/28/2026-17:28:59] [I] Warmup completed 147 queries over 5000 ms
+[12/28/2026-17:28:59] [I] Timing trace has 300 queries over 8.64028 s
+[12/28/2026-17:28:59] [I] 
+[12/28/2026-17:28:59] [I] === Trace details ===
+[12/28/2026-17:28:59] [I] Trace averages of 10 runs:
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7498 ms - Host latency: 28.7498 ms (enqueue 28.7351 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8253 ms - Host latency: 28.8253 ms (enqueue 28.8224 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8223 ms - Host latency: 28.8223 ms (enqueue 28.7924 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7923 ms - Host latency: 28.7923 ms (enqueue 28.7914 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7572 ms - Host latency: 28.7572 ms (enqueue 28.7272 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7646 ms - Host latency: 28.7646 ms (enqueue 28.7494 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8482 ms - Host latency: 28.8482 ms (enqueue 28.8311 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7464 ms - Host latency: 28.7464 ms (enqueue 28.7343 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7996 ms - Host latency: 28.7996 ms (enqueue 28.7832 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7866 ms - Host latency: 28.7866 ms (enqueue 28.7725 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8135 ms - Host latency: 28.8135 ms (enqueue 28.8102 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8105 ms - Host latency: 28.8105 ms (enqueue 28.7961 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8561 ms - Host latency: 28.8561 ms (enqueue 28.8396 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7325 ms - Host latency: 28.7325 ms (enqueue 28.7161 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7469 ms - Host latency: 28.7469 ms (enqueue 28.7317 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.856 ms - Host latency: 28.856 ms (enqueue 28.8248 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8444 ms - Host latency: 28.8444 ms (enqueue 28.8296 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7729 ms - Host latency: 28.7729 ms (enqueue 28.756 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8263 ms - Host latency: 28.8263 ms (enqueue 28.8121 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7521 ms - Host latency: 28.7521 ms (enqueue 28.735 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8062 ms - Host latency: 28.8062 ms (enqueue 28.8051 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7839 ms - Host latency: 28.7839 ms (enqueue 28.7687 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7305 ms - Host latency: 28.7305 ms (enqueue 28.701 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8021 ms - Host latency: 28.8021 ms (enqueue 28.7871 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.8651 ms - Host latency: 28.8651 ms (enqueue 28.8631 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.736 ms - Host latency: 28.736 ms (enqueue 28.7075 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.9149 ms - Host latency: 28.9149 ms (enqueue 28.8961 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.9099 ms - Host latency: 28.9099 ms (enqueue 28.908 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.767 ms - Host latency: 28.767 ms (enqueue 28.7511 ms)
+[12/28/2026-17:28:59] [I] Average on 10 runs - GPU latency: 28.7722 ms - Host latency: 28.7722 ms (enqueue 28.7414 ms)
+[12/28/2026-17:28:59] [I] 
+[12/28/2026-17:28:59] [I] === Performance summary ===
+[12/28/2026-17:28:59] [I] Throughput: 34.7211 qps
+[12/28/2026-17:28:59] [I] Latency: min = 28.3799 ms, max = 29.2275 ms, mean = 28.7997 ms, median = 28.8313 ms, percentile(90%) = 28.9336 ms, percentile(95%) = 28.9795 ms, percentile(99%) = 29.1943 ms
+[12/28/2026-17:28:59] [I] Enqueue Time: min = 28.4824 ms, max = 29.25 ms, mean = 28.784 ms, median = 28.7961 ms, percentile(90%) = 28.9072 ms, percentile(95%) = 28.9482 ms, percentile(99%) = 29.1758 ms
+[12/28/2026-17:28:59] [I] H2D Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(90%) = 0 ms, percentile(95%) = 0 ms, percentile(99%) = 0 ms
+[12/28/2026-17:28:59] [I] GPU Compute Time: min = 28.3799 ms, max = 29.2275 ms, mean = 28.7997 ms, median = 28.8313 ms, percentile(90%) = 28.9336 ms, percentile(95%) = 28.9795 ms, percentile(99%) = 29.1943 ms
+[12/28/2026-17:28:59] [I] D2H Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(90%) = 0 ms, percentile(95%) = 0 ms, percentile(99%) = 0 ms
+[12/28/2026-17:28:59] [I] Total Host Walltime: 8.64028 s
+[12/28/2026-17:28:59] [I] Total GPU Compute Time: 8.63992 s
+[12/28/2026-17:28:59] [W] * Throughput may be bound by Enqueue Time rather than GPU Compute and the GPU may be under-utilized.
+[12/28/2026-17:28:59] [W]   If not already in use, --useCudaGraph (utilize CUDA graphs where possible) may increase the throughput.
+[12/28/2026-17:28:59] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/28/2026-17:28:59] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v8502] # /usr/src/tensorrt/bin/trtexec --loadEngine=results/orin/vit_distilled_r6/model.engine --warmUp=5000 --iterations=300 --duration=0 --noDataTransfers
