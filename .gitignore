@@ -2,3 +2,5 @@
 models/
 __pycache__/
 detections.json
+
+*_detections.json
